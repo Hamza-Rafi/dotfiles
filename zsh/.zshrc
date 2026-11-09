@@ -88,8 +88,6 @@ eval "$(starship init zsh)"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-export MANPAGER=nvimpager
-
 # pnpm
 export PNPM_HOME="/home/hamza/.local/share/pnpm"
 case ":$PATH:" in
@@ -118,3 +116,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # golang
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
+
+export EDITOR=nvim
+export VISUAL=nvim
+
+# export SUDO_PROMPT=$'\e]777;notify;sudo;Password needed (%p)\a\a[sudo] password for %p: '
