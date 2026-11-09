@@ -3,9 +3,11 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: Iosevka;
+    font-family: 'Iosevka Nerd Font ';
     font-size: 11pt;
     min-height: 0;
+
+    /* padding-left: 10px; */
 }
 
 window#waybar {
@@ -17,7 +19,7 @@ window#waybar {
 
 #workspaces button {
     padding: 0 10px;
-    background: @background;
+    /* background: @background; */
     color: @foreground;
 }
 
@@ -27,6 +29,7 @@ window#waybar {
     background-image: linear-gradient(0deg, @selection, @background-darker);
 }
 
+#workspaces button.focused,
 #workspaces button.active {
     background-image: linear-gradient(0deg, @purple, @selection);
 }
@@ -39,35 +42,38 @@ window#waybar {
     background-image: linear-gradient(0deg, @selection, @background-darker);
 }
 
-#clock {
-    padding: 0 4px;
-    background: @background;
+label,
+#battery,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#network,
+#wireplumber,
+#tray,
+#mpris,
+#custom-power-profile,
+#taskbar {
+    padding: 0px 5px;
 }
 
+/* battery styles */
 #battery {
-    background: @background;
-    color: @foreground;
-    padding: 0 4px;
+    background: @background-darker;
+    margin-right: 5px;
 }
 
-/* When charging */
 #battery.charging {
     background: #a6e3a1;
-    /* bright green background */
     color: #000000;
-    /* black text for contrast */
 }
 
-/* When battery is low */
 #battery.warning {
     background: #ffae00;
-    /* yellow/orange background */
     color: #000000;
 }
 
-/* When battery is critical */
 #battery.critical {
     background: #ff0000;
-    /* red background */
     color: #ffffff;
 }

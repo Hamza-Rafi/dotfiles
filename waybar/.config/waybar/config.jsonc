@@ -1,0 +1,128 @@
+{
+  "layer": "bottom",
+  "position": "top",
+  "height": 24,
+  "spacing": 0,
+  "modules-left": [
+    "niri/workspaces",
+    "custom/seperator",
+    "wlr/taskbar",
+    "mpris"
+
+  ],
+  "modules-center": [
+    "custom/swaync",
+    "clock"
+  ],
+  "modules-right": [
+    "custom/power-profile",
+    "custom/seperator",
+    "tray",
+    "custom/seperator",
+    "cpu",
+    "custom/seperator",
+    "memory",
+    "custom/seperator",
+    "temperature",
+    "custom/seperator",
+    "backlight",
+    "custom/seperator",
+    "wireplumber",
+    "custom/seperator",
+    "battery"
+  ],
+  "custom/seperator": {
+    "format": "<span></span>",
+    "tooltip": false
+  },
+  "clock": {
+    "interval": 1,
+    "format": "{:%H:%M [%a,%d/%m]}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "swaync-client -d && pkill -RTMIN+8 waybar"
+  },
+  "custom/swaync": {
+    "format": "{}",
+    "exec": "[ \"$(swaync-client -D)\" = \"true\" ] && echo '󰂛 ' || echo' '",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "swaync-client -d && pkill -RTMIN+8 waybar"
+  },
+  "backlight": {
+    "format": "{percent}% {icon}",
+    "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "]
+  },
+  "mpris": {
+    "format": "{player_icon} {dynamic}",
+    "interval": 1,
+    "dynamic-len": 30,
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "player-icons": {
+      "default": "▶",
+      "mpv": "🎵"
+    },
+    "status-icons": {
+      "paused": "⏸"
+    }
+  },
+  "custom/icon": {
+    "format": "h",
+    "on-click": "fuzzel"
+  },
+  "cpu": {
+    "interval": 2,
+    "format": "  {usage}%",
+    "on-click": "kitty btop"
+  },
+  "memory": {
+    "interval": 2,
+    "format": "  {}%",
+    "tooltip-format": "{used:0.1f}G/{total:0.1f}G",
+    "on-click": "kitty btop"
+  },
+  "temperature": {
+    "interval":2,
+    "on-click": "kitty btop"
+  },
+  "wlr/taskbar": {
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "ignore-list": [
+      "kitty"
+    ],
+    "active-first": true
+  },
+  "tray": {
+    "spacing": 4
+  },
+  "wireplumber": {
+    "format": "{icon} {volume}%",
+    "format-muted": "  0%",
+    "format-icons": {
+      "default": ["",""," "]
+    },
+    "on-click": "pwvucontrol",
+    "on-click-right": "swayosd-client --output-volume mute-toggle"
+  },
+  "battery": {
+    "bat": "BAT0",
+    "interval": 1,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "{icon}󱐋{capacity}%",
+    "format-icons": ["󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
+    "max-length": 25,
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/powerprofile.xml",
+    "menu-actions": {
+      "powersaver": "powerprofilesctl set power-saver ; notify-send -t 1000 'Power profile set to Power Saver'",
+      "balanced": "powerprofilesctl set balanced; notify-send -t 1000 'Power profile set to Balanced'",
+      "performance": "powerprofilesctl set performance; notify-send -t 1000 'Power profile set to Performance'"
+    }
+  }
+}
+
+# vim: ft=json
